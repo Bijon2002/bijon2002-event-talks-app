@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="BigQuery Release Notes tracker with integrated social sharing and premium dark mode interface.">
+  <title>BigQuery Release Notes Tracker</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+  <!-- Header Section -->
+  <header>
+    <div class="header-container">
+      <h1 id="app-title">BigQuery Release Notes</h1>
+      <p class="subtitle" id="app-subtitle">Track the latest updates, features, and fixes from Google Cloud BigQuery</p>
+    </div>
+  </header>
+
+  <!-- Controls Bar -->
+  <section class="controls-bar" id="controls-section">
+    <div class="search-container">
+      <svg class="search-icon" viewBox="0 0 24 24">
+        <path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+      </svg>
+      <input type="text" id="search-input" class="search-input" placeholder="Search release notes...">
+    </div>
+    <button class="btn-refresh" id="btn-refresh">
+      <span class="spinner" id="btn-spinner"></span>
+      <span class="btn-text" id="btn-text-label">Refresh Feed</span>
+    </button>
+  </section>
+
+  <!-- Feed Container -->
+  <main class="feed-container" id="feed-container">
+    
+    <!-- Loading State -->
+    <div class="loading-state" id="loading-state">
+      <div class="big-spinner"></div>
+      <p>Fetching latest updates from Google Cloud...</p>
+    </div>
+
+    <!-- Error State -->
+    <div class="error-state" id="error-state" style="display: none;">
+      <p id="error-text">Failed to load feed.</p>
+    </div>
+
+    <!-- Timeline Cards -->
+    <div class="timeline" id="timeline" style="display: none;">
+      <!-- Content generated dynamically -->
+    </div>
+
+  </main>
+
+  <!-- Tweet Modal -->
+  <div class="modal-overlay" id="tweet-modal">
+    <div class="modal-box" id="tweet-modal-box">
+      <div class="modal-title">
+        <span>Customize Tweet</span>
+        <button class="btn-close" id="btn-close-modal" aria-label="Close modal">&times;</button>
+      </div>
+      <textarea id="tweet-textarea" class="tweet-textarea" placeholder="What would you like to tweet?" maxlength="500"></textarea>
+      <div class="tweet-footer">
+        <span class="char-counter" id="char-counter">0 / 280</span>
+        <button class="btn-send-tweet" id="btn-send-tweet">
+          <svg class="svg-icon" viewBox="0 0 24 24">
+            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+          </svg>
+          Tweet Update
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
